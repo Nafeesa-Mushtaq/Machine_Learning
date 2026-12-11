@@ -2,6 +2,7 @@
 import streamlit as st
 import pandas as pd
 import joblib
+from pathlib import Path
 
 # -------------------------------
 # 1. PAGE CONFIGURATION
@@ -13,12 +14,13 @@ st.set_page_config(
     layout="wide"
 )
 
+
 BASE_DIR = Path(__file__).resolve().parent
 
-# Load saved files
 model = joblib.load(BASE_DIR / "heart_disease_model.pkl")
 scaler = joblib.load(BASE_DIR / "heart_disease_scaler.pkl")
 model_columns = joblib.load(BASE_DIR / "model_columns.pkl")
+
 
 # -------------------------------
 # 3. CUSTOM CSS
