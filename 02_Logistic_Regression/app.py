@@ -345,11 +345,11 @@ if submitted:
     st.write("Input columns:", input_df.columns.tolist())
     
     numerical_cols = [
-        "Age",
-        "Resting_Blood_Pressure",
-        "Serum_Cholesterol",
-        "Maximum_Heart_Rate",
-        "ST_Depression"
+    "Age",
+    "Rest_BP",
+    "Chole",
+    "Max_Heart_Rate",
+    "ST_Depression"
     ]
     
     missing_cols = [
