@@ -13,13 +13,12 @@ st.set_page_config(
     layout="wide"
 )
 
-# -------------------------------
-# 2. LOAD MODEL AND PREPROCESSORS
-# -------------------------------
+BASE_DIR = Path(__file__).resolve().parent
 
-model = joblib.load("heart_disease_model.pkl")
-scaler = joblib.load("heart_disease_scaler.pkl")
-model_columns = joblib.load("model_columns.pkl")
+# Load saved files
+model = joblib.load(BASE_DIR / "heart_disease_model.pkl")
+scaler = joblib.load(BASE_DIR / "heart_disease_scaler.pkl")
+model_columns = joblib.load(BASE_DIR / "model_columns.pkl")
 
 # -------------------------------
 # 3. CUSTOM CSS
