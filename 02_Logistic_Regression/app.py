@@ -341,23 +341,23 @@ if submitted:
     )
 
     # DEBUG: Check feature columns
-st.write("Model columns:", model_columns)
-st.write("Input columns:", input_df.columns.tolist())
+    st.write("Model columns:", model_columns)
+    st.write("Input columns:", input_df.columns.tolist())
+    
+    numerical_cols = [
+        "Age",
+        "Resting_Blood_Pressure",
+        "Serum_Cholesterol",
+        "Maximum_Heart_Rate",
+        "ST_Depression"
+    ]
+    
+    missing_cols = [
+        col for col in numerical_cols
+        if col not in input_df.columns
+    ]
 
-numerical_cols = [
-    "Age",
-    "Resting_Blood_Pressure",
-    "Serum_Cholesterol",
-    "Maximum_Heart_Rate",
-    "ST_Depression"
-]
-
-missing_cols = [
-    col for col in numerical_cols
-    if col not in input_df.columns
-]
-
-st.write("Missing numerical columns:", missing_cols)
+    st.write("Missing numerical columns:", missing_cols)
 
     # Standardization
     # numerical_cols = [
